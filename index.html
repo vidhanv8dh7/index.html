@@ -28,7 +28,6 @@
     .font-serif {
       font-family: 'Playfair Display', serif;
     }
-    /* Custom Styling to match your design tokens */
     :root {
       --background: #fdfbf7;
       --foreground: #1c1917;
@@ -92,10 +91,24 @@
 
   <!-- React code wrapped in Babel script -->
   <script type="text/babel">
-    const { useState } = React;
+    const { useState, useEffect } = React;
 
-    // Placeholder images matching the original themes
-    const heroGarden = "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80";
+    // Slideshow images for Hero section
+    const heroSlides = [
+      {
+        url: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+        alt: "Sunlit garden"
+      },
+      {
+        url: "https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=1000&q=80",
+        alt: "Lush greenery pathway"
+      },
+      {
+        url: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80",
+        alt: "Organic garden space"
+      }
+    ];
+
     const familySeniors = "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80";
     const amenityTrail = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80";
     const amenitySuite = "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80";
@@ -258,6 +271,18 @@
 
     /* ---------------- Hero ---------------- */
     function Hero() {
+      const [slideIndex, setSlideIndex] = useState(0);
+
+      useEffect(() => {
+        const timer = setInterval(() => {
+          setSlideIndex((prev) => (prev + 1) % heroSlides.length);
+        }, 4000);
+        return () => clearInterval(timer);
+      }, []);
+
+      const nextSlide = () => setSlideIndex((prev) => (prev + 1) % heroSlides.length);
+      const prevSlide = () => setSlideIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+
       return (
         <section className="relative overflow-hidden">
           <div className="container-warm grid gap-10 pt-12 pb-24 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-20 lg:pb-32">
@@ -295,20 +320,71 @@
             </div>
 
             <div className="relative">
-              <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
-                <img src={heroGarden} alt="Sunlit garden" className="h-[560px] w-full object-cover" />
+              {/* Slideshow Container */}
+              <div className="group relative h-[560px] w-full overflow-hidden rounded-[2rem] shadow-xl bg-[var(--muted)]">
+                {heroSlides.map((slide, idx) => (
+                  <img
+                    key={idx}
+                    src={slide.url}
+                    alt={slide.alt}
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+                      idx === slideIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                    }`}
+                    style={{ transitionProperty: "opacity, transform" }}
+                  />
+                ))}
+
+                {/* Left/Right Slide Controls */}
+                <button
+                  onClick={prevSlide}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-black/50"
+                  aria-label="Previous slide"
+                >
+                  <i className="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button
+                  onClick={nextSlide}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-black/50"
+                  aria-label="Next slide"
+                >
+                  <i className="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+
+                {/* Slideshow Indicators */}
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 z-10">
+                  {heroSlides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setSlideIndex(idx)}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === slideIndex ? "w-6 bg-white" : "w-2 bg-white/50"
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
-              <div className="absolute -bottom-6 -left-6 hidden max-w-[260px] rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-md sm:block">
+
+              {/* Clickable Location Card */}
+              <a
+                href="https://maps.app.goo.gl/KjH2rSocw6U4TSKH7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute -bottom-6 -left-6 hidden max-w-[260px] rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-md transition-all hover:-translate-y-1 hover:border-[var(--secondary)] hover:shadow-lg sm:block z-20"
+              >
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
                     <i className="fa-solid fa-location-dot"></i>
                   </span>
                   <div>
-                    <p className="text-sm font-medium">Chitarkota Road, Murgu</p>
+                    <p className="text-sm font-medium flex items-center gap-1">
+                      Chitarkota Road, Murgu
+                      <i className="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
+                    </p>
                     <p className="text-xs text-[var(--muted-foreground)]">Ratu, Ranchi · JH 835222</p>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </section>
@@ -610,7 +686,15 @@
                     </span>
                     <div>
                       <p className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">दीर्घायु भवन · Longevity Home</p>
-                      <p className="mt-1 font-serif text-lg">Chitarkota Road, Murgu, Ratu, <br /> Ranchi, Jharkhand 835222</p>
+                      <a 
+                        href="https://maps.app.goo.gl/KjH2rSocw6U4TSKH7" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="mt-1 block font-serif text-lg hover:text-[var(--secondary)] transition-colors"
+                      >
+                        Chitarkota Road, Murgu, Ratu, <br /> Ranchi, Jharkhand 835222
+                        <i className="fa-solid fa-arrow-up-right-from-square ml-1 text-xs opacity-60"></i>
+                      </a>
                     </div>
                   </li>
                 </ul>
