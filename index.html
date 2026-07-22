@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirghayu Longevity Home</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts (Serif and Sans-serif mix) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <!-- React & Babel CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Custom Styling to match your design tokens */
+    :root {
+      --background: #fdfbf7;
+      --foreground: #1c1917;
+      --muted: #f5f2eb;
+      --muted-foreground: #78716c;
+      --secondary: #2e5a44;
+      --secondary-foreground: #fdfbf7;
+      --border: #e7e2d8;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .container-warm {
+      width: 100%;
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+    .btn-outline:hover { background-color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <!-- React code wrapped in Babel script -->
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Placeholder images matching the original themes
+    const heroGarden = "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80";
+    const familySeniors = "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80";
+    const amenityTrail = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80";
+    const amenitySuite = "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80";
+    const amenityCare = "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80";
+    const amenityDining = "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80";
+    const amenityCommunity = "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80";
+
+    const navLinks = [
+      { label: "PanchTatwa", href: "#panchtatwa" },
+      { label: "The Design", href: "#design" },
+      { label: "Ownership", href: "#ownership" },
+      { label: "Quick Facts", href: "#facts" },
+      { label: "Contact", href: "#contact" },
+    ];
+
+    const panchtatwa = [
+      {
+        icon: "fa-solid fa-wind",
+        en: "Air",
+        hi: "वायु",
+        intake: "15–20 kg / day",
+        body: "Least-toxic air, humidity 40–80%, temperature 15–25°C with bio-diverse fragrance. Elevated site surrounded by natural forest, no industry, solar-based filter, heater and cooler.",
+      },
+      {
+        icon: "fa-solid fa-droplet",
+        en: "Water",
+        hi: "पानी",
+        intake: "5 kg / day",
+        body: "Well water from virgin land, boiled with TDS-pH control for drinking and cooking. Rainwater harvested for bathing, washing and household use — ~135 L per person per day.",
+      },
+      {
+        icon: "fa-solid fa-seedling",
+        en: "Earth (Food)",
+        hi: "भोजन",
+        intake: "1 kg / day",
+        body: "Least-toxic grains, seasonal & regional vegetables, fruits and milk sourced from nearby villages. Cooking and serving in brass, bronze, clay and leaf plates.",
+      },
+      {
+        icon: "fa-solid fa-fire-flame-curved",
+        en: "Fire (Energy)",
+        hi: "अग्नि",
+        intake: "500 W / person",
+        body: "Present sunlight — not past sunlight (coal, oil, gas) — for cooking, heating, cooling, IT and moisture control. Aim: 12 units (1 kg oil-equivalent) per person per day.",
+      },
+      {
+        icon: "fa-solid fa-sun",
+        en: "Sky",
+        hi: "आकाश",
+        intake: "24 hrs / day",
+        body: "Adequate sunlight, moonlight, darkness and a clear sky. Light pollution is harmful for health, pollination and biodiversity — Gita 15.13.",
+      },
+    ];
+
+    const amenities = [
+      { img: amenityTrail, title: "Forest & Walking Trails", tag: "Nature" },
+      { img: amenitySuite, title: "Sunlit Private Rooms", tag: "Design" },
+      { img: amenityCare, title: "Nursing & Medical Care", tag: "Health" },
+      { img: amenityDining, title: "Village-Sourced Kitchen", tag: "Food" },
+      { img: amenityCommunity, title: "Community & Learning", tag: "Life" },
+    ];
+
+    const facts = [
+      "A 1°C rise in temperature increases humidity by 8%. 165 m of elevation lowers it by 1°C.",
+      "Humans cannot carry out ordinary outdoor activity once wet-bulb hits 32°C — and cannot survive above 35°C WB.",
+      "50% of living organisms are moving towards cooler regions. Trees are climbing 3–4 m higher every year.",
+      "Non-Communicable Diseases now cause 74% of global deaths, and are still rising.",
+      "The heat-island effect adds up to 8°C in cities. 90% of industrial-age heat has been absorbed by the ocean.",
+      "An estimated 1.3 million people died from antimicrobial-resistant infections in 2019 alone.",
+    ];
+
+    const quotes = [
+      {
+        quote: "If someone poisons our food or water, we call them an enemy. If someone poisons our air — we call them wealthy. In general, wealth is counter-longevity.",
+        name: "The Conceptualizer",
+        role: "Longevity Booklet, since 2012",
+      },
+      {
+        quote: "Our genes are only 10% responsible for longevity — the remaining 90% is what we consume and how we live. Our ancestors lived a hundred years without extra effort, because their PanchTatwa was better.",
+        name: "दीर्घायु भवन",
+        role: "Longevity Home philosophy",
+      },
+      {
+        quote: "Using fossil fuel to light a room during daylight is an insult to the Sun. Letting rainwater run off and pumping groundwater is an insult to Water. Not caring for our own future generation is the original sin.",
+        name: "The Conceptualizer",
+        role: "Ratu, Ranchi",
+      },
+    ];
+
+    function App() {
+      return (
+        <div className="min-h-screen">
+          <Navbar />
+          <Hero />
+          <Philosophy />
+          <PanchTatwa />
+          <Design />
+          <Amenities />
+          <Ownership />
+          <QuickFacts />
+          <Quotes />
+          <ContactFooter />
+        </div>
+      );
+    }
+
+    /* ---------------- Navbar ---------------- */
+    function Navbar() {
+      const [open, setOpen] = useState(false);
+      return (
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[#fdfbf7]/85 backdrop-blur-xl">
+          <div className="container-warm grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 lg:grid-cols-[auto_1fr_auto]">
+            <a href="#" className="flex min-w-0 items-center gap-2.5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                <i className="fa-solid fa-tree text-lg"></i>
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate font-serif text-xl leading-none tracking-tight">
+                  Dirghayu
+                </span>
+                <span className="mt-0.5 block truncate text-[10px] uppercase tracking-[0.25em] text-[var(--muted-foreground)]">
+                  दीर्घायु भवन · Ratu
+                </span>
+              </span>
+            </a>
+
+            <nav className="hidden items-center justify-center gap-8 lg:flex">
+              {navLinks.map((l) => (
+                <a key={l.href} href={l.href} className="text-sm text-[var(--foreground)]/75 transition-colors hover:text-[var(--foreground)]">
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <a href="#contact" className="btn-primary hidden text-sm sm:inline-flex">
+                Schedule a Visit <i className="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <button className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu">
+                {open ? <i className="fa-solid fa-xmark"></i> : <i className="fa-solid fa-bars"></i>}
+              </button>
+            </div>
+          </div>
+          {open && (
+            <div className="border-t border-[var(--border)] bg-[var(--background)] lg:hidden">
+              <div className="container-warm flex flex-col gap-1 py-4">
+                {navLinks.map((l) => (
+                  <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-[var(--foreground)]/80 hover:bg-[var(--muted)]">
+                    {l.label}
+                  </a>
+                ))}
+                <a href="#contact" className="btn-primary mt-3 text-sm sm:hidden">
+                  Schedule a Visit
+                </a>
+              </div>
+            </div>
+          )}
+        </header>
+      );
+    }
+
+    /* ---------------- Hero ---------------- */
+    function Hero() {
+      return (
+        <section className="relative overflow-hidden">
+          <div className="container-warm grid gap-10 pt-12 pb-24 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-20 lg:pb-32">
+            <div>
+              <span className="eyebrow">
+                <i className="fa-solid fa-wand-magic-sparkles"></i> A Longevity Home · Since 2012
+              </span>
+              <h1 className="mt-6 font-serif text-[2.5rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+                A home designed <span className="block italic text-[var(--secondary)]">for a hundred years.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted-foreground)]">
+                दीर्घायु भवन is a School-Home-Hostel in Ratu, Ranchi, where longevity is inculcated in daily life through the scientific care of the five elements — <span className="italic">PanchTatwa</span>: Air, Water, Earth, Fire and Sky.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href="#panchtatwa" className="btn-primary">
+                  Explore PanchTatwa <i className="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a href="#contact" className="btn-outline">
+                  Visit the Home
+                </a>
+              </div>
+
+              <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-[var(--border)] pt-8">
+                {[
+                  ["100+", "years, lived naturally"],
+                  ["90%", "longevity is lifestyle"],
+                  ["10%", "is genes"],
+                ].map(([k, v]) => (
+                  <div key={v}>
+                    <dt className="font-serif text-3xl text-[var(--secondary)]">{k}</dt>
+                    <dd className="mt-1 text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="relative">
+              <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
+                <img src={heroGarden} alt="Sunlit garden" className="h-[560px] w-full object-cover" />
+              </div>
+              <div className="absolute -bottom-6 -left-6 hidden max-w-[260px] rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-md sm:block">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                    <i className="fa-solid fa-location-dot"></i>
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium">Chitarkota Road, Murgu</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">Ratu, Ranchi · JH 835222</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ---------------- Philosophy ---------------- */
+    function Philosophy() {
+      return (
+        <section className="border-y border-[var(--border)] bg-[var(--muted)]">
+          <div className="container-warm grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+            <div>
+              <span className="eyebrow">Our Philosophy</span>
+              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                The 21st century is <br /> <span className="italic text-[var(--secondary)]">a new kind of time.</span>
+              </h2>
+            </div>
+            <div className="text-lg leading-relaxed text-[var(--muted-foreground)] lg:text-xl">
+              <p>
+                For the first time in the 10,000 years of human civilisation, the total cost of "medicine + medical services" has crossed the total cost of food. Numerous designs and locations of a home are possible on our 510 million km² earth — but the location and design that require the <em>least energy</em> for longevity are the best.
+              </p>
+              <p className="mt-5 text-base italic opacity-80">
+                "हमारी 51 करोड़ KM² पृथ्वी पर घर के कई डिज़ाइन और स्थान संभव हैं। हालाँकि— वह स्थान और डिज़ाइन जहाँ दीर्घायु के लिए न्यूनतम ऊर्जा की आवश्यकता है, सर्वोत्तम है।"
+              </p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ---------------- PanchTatwa ---------------- */
+    function PanchTatwa() {
+      return (
+        <section id="panchtatwa" className="py-24">
+          <div className="container-warm">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="eyebrow justify-center">पंचतत्व · Five Elements</span>
+              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                What we consume to <span className="italic text-[var(--secondary)]"> survive and thrive.</span>
+              </h2>
+              <p className="mt-5 text-[var(--muted-foreground)]">
+                Air, Water, Earth, Fire and Sky — the five inheritances that decide how gently, and for how long, we live.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {panchtatwa.map(({ icon, en, hi, intake, body }) => (
+                <article key={en} className="group relative flex flex-col rounded-3xl border border-[var(--border)] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--secondary)]/40 hover:shadow-lg">
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--muted)] text-[var(--secondary)] transition-colors group-hover:bg-[var(--secondary)] group-hover:text-white">
+                      <i className={`${icon} text-xl`}></i>
+                    </span>
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+                      {intake}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-serif text-2xl leading-snug">
+                    {en} <span className="text-[var(--secondary)]">· {hi}</span>
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ---------------- Design section ---------------- */
+    function Design() {
+      return (
+        <section id="design" className="bg-[var(--muted)] py-24">
+          <div className="container-warm grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+            <div className="relative">
+              <img src={familySeniors} alt="Residents" className="w-full rounded-[2rem] object-cover shadow-md" />
+              <div className="absolute -right-4 -top-4 hidden rounded-2xl bg-[var(--secondary)] p-5 text-white shadow-md sm:block">
+                <p className="font-serif text-2xl italic">"Ghar jaisa"</p>
+                <p className="mt-1 text-xs uppercase tracking-widest opacity-80">— a resident, quietly</p>
+              </div>
+            </div>
+
+            <div>
+              <span className="eyebrow">Design · संरचना</span>
+              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                A home when a patron lives here. <span className="block italic text-[var(--secondary)]">A hostel when a student does.</span>
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-[var(--muted-foreground)]">
+                Every room receives both sunlight and moonlight. Each hostel unit sits on a 7.4-decimal plot (74 ft × 43.56 ft ≈ 299.5 m²) — with a small vegetable-and-fruit garden, an overhead tank and an underground rainwater tank. Different owners, one shared design.
+              </p>
+              <ul className="mt-8 space-y-4">
+                {[
+                  "One tree tagged to each student, patron and teacher — nurtured through their stay.",
+                  "Farming and gardens for every food plant and oilseed that grows in this climate.",
+                  "Nearby villages provide food, milk, oil and ghee under patron quality-control.",
+                ].map((l) => (
+                  <li key={l} className="flex items-start gap-3">
+                    <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                      <i className="fa-solid fa-leaf text-xs"></i>
+                    </span>
+                    <span className="text-[var(--foreground)]/85 text-sm">{l}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ---------------- Amenities ---------------- */
+    function Amenities() {
+      return (
+        <section className="py-24">
+          <div className="container-warm">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-xl">
+                <span className="eyebrow">The Estate</span>
+                <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                  Built around forest, <span className="italic text-[var(--secondary)]"> not around a corridor.</span>
+                </h2>
+              </div>
+              <p className="max-w-md text-[var(--muted-foreground)]">
+                Plantation west of the building, parking framed by long flower-pots, and a view that opens fully to the north.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-4 sm:grid-cols-6 md:h-[500px]">
+              <BentoCard item={amenities[0]} className="sm:col-span-4" />
+              <BentoCard item={amenities[1]} className="sm:col-span-2" />
+              <BentoCard item={amenities[2]} className="sm:col-span-2" />
+              <BentoCard item={amenities[3]} className="sm:col-span-2" />
+              <BentoCard item={amenities[4]} className="sm:col-span-2" />
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function BentoCard({ item, className = "" }) {
+      return (
+        <article className={`group relative overflow-hidden rounded-3xl min-h-[240px] ${className}`}>
+          <img src={item.img} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          <div className="relative flex h-full flex-col justify-end p-6 z-10">
+            <span className="mb-2 inline-flex w-fit rounded-full bg-white/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--secondary)] font-bold">
+              {item.tag}
+            </span>
+            <h3 className="font-serif text-2xl text-white">{item.title}</h3>
+          </div>
+        </article>
+      );
+    }
+
+    /* ---------------- Ownership & Cost ---------------- */
+    function Ownership() {
+      return (
+        <section id="ownership" className="bg-[var(--muted)] py-24">
+          <div className="container-warm">
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="eyebrow justify-center">Ownership & Cost</span>
+              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                Transparent, self-managed, <span className="block italic text-[var(--secondary)]">by families for families.</span>
+              </h2>
+            </div>
+
+            <div className="mt-14 grid gap-5 md:grid-cols-3">
+              <PriceCard eyebrow="Longevity Home · Ratu" title="Per Room" price="₹72,000" unit="/ year" note="or ₹6.0 Lakh for a life-long lease per room." icon="fa-solid fa-house" />
+              <PriceCard eyebrow="Daily Living" title="Food & Services" price="₹9,000" unit="/ month / person" note="Food, milk, cleaning, laundry, electricity — self-managed on actual basis. Nursing care & cremation as per patron protocol." icon="fa-solid fa-heart-pulse" highlighted />
+              <PriceCard eyebrow="School Hostel" title="Full Block" price="₹70 Lakh" unit="one-time" note="Land 2,614 sf + 5,000 sf G+2 construction, 15 rooms. Can be owned by a student's guardian." icon="fa-solid fa-sprout" />
+            </div>
+
+            <p className="mt-10 text-center text-sm text-[var(--muted-foreground)]">
+              Patrons and students commit to a simple social obligation — no mosquito repellents, detergents, chemical sprays, loud sound, harsh light or radiation. Non-toxic alternatives are always provided.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    function PriceCard({ eyebrow, title, price, unit, note, icon, highlighted = false }) {
+      return (
+        <article className={`relative flex flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 ${highlighted ? "bg-[var(--secondary)] text-white shadow-lg" : "border-[var(--border)] bg-[var(--background)]"}`}>
+          <div className="flex items-center justify-between">
+            <span className={`grid h-12 w-12 place-items-center rounded-2xl ${highlighted ? "bg-white/10 text-white" : "bg-[var(--muted)] text-[var(--secondary)]"}`}>
+              <i className={`${icon} text-lg`}></i>
+            </span>
+            <span className={`text-[10px] uppercase tracking-[0.22em] ${highlighted ? "opacity-80" : "text-[var(--muted-foreground)]"}`}>{eyebrow}</span>
+          </div>
+          <h3 className="mt-8 font-serif text-xl">{title}</h3>
+          <div className="mt-2 flex items-baseline gap-2">
+            <span className="font-serif text-4xl">{price}</span>
+            <span className="text-sm opacity-80">{unit}</span>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed opacity-90">{note}</p>
+        </article>
+      );
+    }
+
+    /* ---------------- Quick Facts ---------------- */
+    function QuickFacts() {
+      return (
+        <section id="facts" className="py-24">
+          <div className="container-warm">
+            <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+              <div>
+                <span className="eyebrow">त्वरित तथ्य · Quick Facts</span>
+                <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                  We are living through <span className="block italic text-[var(--secondary)]">a mass extinction.</span>
+                </h2>
+                <p className="mt-5 text-[var(--muted-foreground)]">
+                  Small numbers, sharply framed. The context in which Dirghayu was conceived — and why the location matters more than the building.
+                </p>
+              </div>
+              <ul className="space-y-4">
+                {facts.map((f, i) => (
+                  <li key={f} className="flex gap-5 rounded-2xl border border-[var(--border)] p-5 transition-colors hover:border-[var(--secondary)]/40">
+                    <span className="font-serif text-xl text-[var(--secondary)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <p className="text-sm leading-relaxed text-[var(--foreground)]/85">{f}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ---------------- Quotes ---------------- */
+    function Quotes() {
+      const [i, setI] = useState(0);
+      const prev = () => setI((v) => (v - 1 + quotes.length) % quotes.length);
+      const next = () => setI((v) => (v + 1) % quotes.length);
+      const t = quotes[i];
+
+      return (
+        <section className="bg-[var(--secondary)] py-24 text-white">
+          <div className="container-warm">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="eyebrow justify-center text-emerald-200">Conceptualizer's Thought</span>
+              <blockquote className="mt-8 font-serif text-2xl leading-relaxed sm:text-4xl sm:leading-[1.25]">
+                <span className="text-4xl leading-none opacity-40">“</span>{t.quote}<span className="text-4xl leading-none opacity-40">”</span>
+              </blockquote>
+              <div className="mt-10">
+                <p className="font-medium">{t.name}</p>
+                <p className="text-sm opacity-70">{t.role}</p>
+              </div>
+
+              <div className="mt-10 flex items-center justify-center gap-3">
+                <button onClick={prev} className="grid h-11 w-11 place-items-center rounded-full border border-white/25 transition-colors hover:bg-white/10">
+                  <i className="fa-solid fa-chevron-left"></i>
+                </button>
+                <div className="flex items-center gap-1.5">
+                  {quotes.map((_, idx) => (
+                    <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-8 bg-white" : "w-1.5 bg-white/40"}`} />
+                  ))}
+                </div>
+                <button onClick={next} className="grid h-11 w-11 place-items-center rounded-full border border-white/25 transition-colors hover:bg-white/10">
+                  <i className="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    /* ---------------- Contact Footer ---------------- */
+    function ContactFooter() {
+      return (
+        <footer id="contact" className="bg-[var(--background)]">
+          <div className="container-warm py-24">
+            <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+              <div>
+                <span className="eyebrow">Let's Get in Touch</span>
+                <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                  Come walk the land. <span className="block italic text-[var(--secondary)]">Stay for a cup of tea.</span>
+                </h2>
+                <p className="mt-6 max-w-lg text-[var(--muted-foreground)]">
+                  We would be honoured to walk you through the plantation, the hostel block and the gardens — and to answer every question, however small.
+                </p>
+
+                <ul className="mt-10 space-y-5">
+                  <li className="flex items-start gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                      <i className="fa-solid fa-phone"></i>
+                    </span>
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">Call any time</p>
+                      <p className="mt-1 font-serif text-lg">
+                        <a href="tel:+917677999963" className="hover:text-[var(--secondary)]">+91 76779 99963</a> · <a href="tel:+919798386150" className="hover:text-[var(--secondary)]">+91 97983 86150</a>
+                      </p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                      <i className="fa-solid fa-location-dot"></i>
+                    </span>
+                    <div>
+                      <p className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">दीर्घायु भवन · Longevity Home</p>
+                      <p className="mt-1 font-serif text-lg">Chitarkota Road, Murgu, Ratu, <br /> Ranchi, Jharkhand 835222</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <form onSubmit={(e) => e.preventDefault()} className="rounded-3xl border border-[var(--border)] bg-[var(--background)] p-8 shadow-sm">
+                <h3 className="font-serif text-2xl">Write to us</h3>
+                <div className="mt-6 grid gap-4">
+                  <Field label="Your name" placeholder="Full name" />
+                  <Field label="Phone / WhatsApp" placeholder="+91 …" />
+                  <Field label="Interested in" placeholder="Room lease · School hostel" />
+                  <button type="submit" className="btn-primary mt-2 w-full justify-center">
+                    Send Message <i className="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ---------------- Field Component ---------------- */
+    function Field({ label, ...rest }) {
+      return (
+        <label className="block">
+          <span className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">{label}</span>
+          <input {...rest} className="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm outline-none focus:border-[var(--secondary)]" />
+        </label>
+      );
+    }
+
+    // Render the App
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
