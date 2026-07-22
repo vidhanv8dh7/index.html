@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Dirghayu Longevity Home</title>
   
   <!-- Tailwind CSS CDN -->
@@ -11,19 +11,22 @@
   <!-- FontAwesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <!-- Google Fonts (Serif and Sans-serif mix) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
   <!-- React & Babel CDNs -->
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-tap-highlight-color: transparent;
     }
     .font-serif {
       font-family: 'Playfair Display', serif;
@@ -36,10 +39,6 @@
       --secondary: #2e5a44;
       --secondary-foreground: #fdfbf7;
       --border: #e7e2d8;
-    }
-    body {
-      background-color: var(--background);
-      color: var(--foreground);
     }
     .eyebrow {
       display: inline-flex;
@@ -56,65 +55,77 @@
       max-width: 80rem;
       margin-left: auto;
       margin-right: auto;
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    @media (min-width: 640px) {
+      .container-warm {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
       background-color: var(--secondary);
       color: var(--secondary-foreground);
-      padding: 0.75rem 1.5rem;
+      padding: 0.875rem 1.5rem;
       border-radius: 9999px;
       font-weight: 500;
       transition: opacity 0.2s;
+      min-height: 48px;
     }
-    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { opacity: 0.8; }
     .btn-outline {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
       border: 1px solid var(--border);
       color: var(--foreground);
-      padding: 0.75rem 1.5rem;
+      padding: 0.875rem 1.5rem;
       border-radius: 9999px;
       font-weight: 500;
       transition: background-color 0.2s;
+      min-height: 48px;
     }
-    .btn-outline:hover { background-color: var(--muted); }
+    .btn-outline:active { background-color: var(--muted); }
   </style>
 </head>
 <body>
 
   <div id="root"></div>
 
-  <!-- React code wrapped in Babel script -->
+  <!-- React code -->
   <script type="text/babel">
     const { useState, useEffect } = React;
 
-    // Slideshow images for Hero section
+    const MAPS_LOCATION_URL = "https://maps.app.goo.gl/KjH2rSocw6U4TSKH7";
+
+    // Optimized Unsplash image links with compressed quality (w=800, q=60)
     const heroSlides = [
       {
-        url: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80",
+        url: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=60",
         alt: "Sunlit garden"
       },
       {
-        url: "https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=1000&q=80",
+        url: "https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=800&q=60",
         alt: "Lush greenery pathway"
       },
       {
-        url: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=80",
+        url: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=60",
         alt: "Organic garden space"
       }
     ];
 
-    const familySeniors = "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80";
-    const amenityTrail = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80";
-    const amenitySuite = "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80";
-    const amenityCare = "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80";
-    const amenityDining = "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80";
-    const amenityCommunity = "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80";
+    const familySeniors = "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=600&q=60";
+    const amenityTrail = "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=60";
+    const amenitySuite = "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=500&q=60";
+    const amenityCare = "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=500&q=60";
+    const amenityDining = "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=60";
+    const amenityCommunity = "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=500&q=60";
 
     const navLinks = [
       { label: "PanchTatwa", href: "#panchtatwa" },
@@ -199,7 +210,7 @@
 
     function App() {
       return (
-        <div className="min-h-screen">
+        <div className="min-h-screen overflow-x-hidden">
           <Navbar />
           <Hero />
           <Philosophy />
@@ -218,17 +229,17 @@
     function Navbar() {
       const [open, setOpen] = useState(false);
       return (
-        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[#fdfbf7]/85 backdrop-blur-xl">
-          <div className="container-warm grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 lg:grid-cols-[auto_1fr_auto]">
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[#fdfbf7]/90 backdrop-blur-md">
+          <div className="container-warm grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3 sm:py-4 lg:grid-cols-[auto_1fr_auto]">
             <a href="#" className="flex min-w-0 items-center gap-2.5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
                 <i className="fa-solid fa-tree text-lg"></i>
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-serif text-xl leading-none tracking-tight">
+                <span className="block truncate font-serif text-lg leading-none tracking-tight sm:text-xl">
                   Dirghayu
                 </span>
-                <span className="mt-0.5 block truncate text-[10px] uppercase tracking-[0.25em] text-[var(--muted-foreground)]">
+                <span className="mt-0.5 block truncate text-[9px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] sm:text-[10px]">
                   दीर्घायु भवन · Ratu
                 </span>
               </span>
@@ -246,7 +257,7 @@
               <a href="#contact" className="btn-primary hidden text-sm sm:inline-flex">
                 Schedule a Visit <i className="fa-solid fa-arrow-right text-xs"></i>
               </a>
-              <button className="grid h-11 w-11 place-items-center rounded-full border border-[var(--border)] lg:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu">
+              <button className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] lg:hidden active:bg-[var(--muted)]" onClick={() => setOpen((v) => !v)} aria-label="Menu">
                 {open ? <i className="fa-solid fa-xmark"></i> : <i className="fa-solid fa-bars"></i>}
               </button>
             </div>
@@ -255,11 +266,11 @@
             <div className="border-t border-[var(--border)] bg-[var(--background)] lg:hidden">
               <div className="container-warm flex flex-col gap-1 py-4">
                 {navLinks.map((l) => (
-                  <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm text-[var(--foreground)]/80 hover:bg-[var(--muted)]">
+                  <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-medium text-[var(--foreground)]/80 hover:bg-[var(--muted)]">
                     {l.label}
                   </a>
                 ))}
-                <a href="#contact" className="btn-primary mt-3 text-sm sm:hidden">
+                <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full text-center sm:hidden">
                   Schedule a Visit
                 </a>
               </div>
@@ -285,18 +296,19 @@
 
       return (
         <section className="relative overflow-hidden">
-          <div className="container-warm grid gap-10 pt-12 pb-24 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-20 lg:pb-32">
+          <div className="container-warm grid gap-8 pt-8 pb-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-16 lg:pb-28">
             <div>
               <span className="eyebrow">
                 <i className="fa-solid fa-wand-magic-sparkles"></i> A Longevity Home · Since 2012
               </span>
-              <h1 className="mt-6 font-serif text-[2.5rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-[4rem] leading-[1.1] tracking-tight">
                 A home designed <span className="block italic text-[var(--secondary)]">for a hundred years.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted-foreground)]">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[var(--muted-foreground)]">
                 दीर्घायु भवन is a School-Home-Hostel in Ratu, Ranchi, where longevity is inculcated in daily life through the scientific care of the five elements — <span className="italic">PanchTatwa</span>: Air, Water, Earth, Fire and Sky.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              
+              <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a href="#panchtatwa" className="btn-primary">
                   Explore PanchTatwa <i className="fa-solid fa-arrow-right text-xs"></i>
                 </a>
@@ -305,59 +317,60 @@
                 </a>
               </div>
 
-              <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-[var(--border)] pt-8">
+              <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-[var(--border)] pt-6 text-center sm:text-left">
                 {[
                   ["100+", "years, lived naturally"],
                   ["90%", "longevity is lifestyle"],
                   ["10%", "is genes"],
                 ].map(([k, v]) => (
                   <div key={v}>
-                    <dt className="font-serif text-3xl text-[var(--secondary)]">{k}</dt>
-                    <dd className="mt-1 text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">{v}</dd>
+                    <dt className="font-serif text-2xl sm:text-3xl text-[var(--secondary)] font-bold">{k}</dt>
+                    <dd className="mt-1 text-[9px] sm:text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">{v}</dd>
                   </div>
                 ))}
               </dl>
             </div>
 
-            <div className="relative">
+            <div className="relative mt-2 lg:mt-0">
               {/* Slideshow Container */}
-              <div className="group relative h-[560px] w-full overflow-hidden rounded-[2rem] shadow-xl bg-[var(--muted)]">
+              <div className="group relative h-[380px] sm:h-[480px] w-full overflow-hidden rounded-3xl shadow-lg bg-[var(--muted)]">
                 {heroSlides.map((slide, idx) => (
                   <img
                     key={idx}
                     src={slide.url}
                     alt={slide.alt}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
                       idx === slideIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
                     }`}
-                    style={{ transitionProperty: "opacity, transform" }}
                   />
                 ))}
 
                 {/* Left/Right Slide Controls */}
                 <button
                   onClick={prevSlide}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-black/50"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-md transition-opacity hover:bg-black/60"
                   aria-label="Previous slide"
                 >
-                  <i className="fa-solid fa-chevron-left text-sm"></i>
+                  <i className="fa-solid fa-chevron-left text-xs"></i>
                 </button>
                 <button
                   onClick={nextSlide}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md opacity-0 transition-opacity group-hover:opacity-100 hover:bg-black/50"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-md transition-opacity hover:bg-black/60"
                   aria-label="Next slide"
                 >
-                  <i className="fa-solid fa-chevron-right text-sm"></i>
+                  <i className="fa-solid fa-chevron-right text-xs"></i>
                 </button>
 
                 {/* Slideshow Indicators */}
-                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 z-10">
+                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 z-10">
                   {heroSlides.map((_, idx) => (
                     <button
                       key={idx}
                       onClick={() => setSlideIndex(idx)}
-                      className={`h-2 rounded-full transition-all ${
-                        idx === slideIndex ? "w-6 bg-white" : "w-2 bg-white/50"
+                      className={`h-1.5 rounded-full transition-all ${
+                        idx === slideIndex ? "w-5 bg-white" : "w-1.5 bg-white/50"
                       }`}
                       aria-label={`Go to slide ${idx + 1}`}
                     />
@@ -365,23 +378,23 @@
                 </div>
               </div>
 
-              {/* Clickable Location Card */}
+              {/* Clickable Mobile & Desktop Location Badge */}
               <a
-                href="https://maps.app.goo.gl/KjH2rSocw6U4TSKH7"
+                href={MAPS_LOCATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute -bottom-6 -left-6 hidden max-w-[260px] rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-md transition-all hover:-translate-y-1 hover:border-[var(--secondary)] hover:shadow-lg sm:block z-20"
+                className="mt-3 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 block max-w-full sm:max-w-[260px] rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 shadow-md transition-all active:scale-95 sm:hover:-translate-y-1 z-20"
               >
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
                     <i className="fa-solid fa-location-dot"></i>
                   </span>
                   <div>
-                    <p className="text-sm font-medium flex items-center gap-1">
+                    <p className="text-xs sm:text-sm font-medium flex items-center gap-1">
                       Chitarkota Road, Murgu
                       <i className="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-60"></i>
                     </p>
-                    <p className="text-xs text-[var(--muted-foreground)]">Ratu, Ranchi · JH 835222</p>
+                    <p className="text-[11px] text-[var(--muted-foreground)]">Ratu, Ranchi · JH 835222</p>
                   </div>
                 </div>
               </a>
@@ -394,19 +407,19 @@
     /* ---------------- Philosophy ---------------- */
     function Philosophy() {
       return (
-        <section className="border-y border-[var(--border)] bg-[var(--muted)]">
-          <div className="container-warm grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <section className="border-y border-[var(--border)] bg-[var(--muted)] py-14 sm:py-20">
+          <div className="container-warm grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
             <div>
               <span className="eyebrow">Our Philosophy</span>
-              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
-                The 21st century is <br /> <span className="italic text-[var(--secondary)]">a new kind of time.</span>
+              <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                The 21st century is <br className="hidden sm:inline" /> <span className="italic text-[var(--secondary)]">a new kind of time.</span>
               </h2>
             </div>
-            <div className="text-lg leading-relaxed text-[var(--muted-foreground)] lg:text-xl">
+            <div className="text-base sm:text-lg leading-relaxed text-[var(--muted-foreground)]">
               <p>
                 For the first time in the 10,000 years of human civilisation, the total cost of "medicine + medical services" has crossed the total cost of food. Numerous designs and locations of a home are possible on our 510 million km² earth — but the location and design that require the <em>least energy</em> for longevity are the best.
               </p>
-              <p className="mt-5 text-base italic opacity-80">
+              <p className="mt-4 text-sm sm:text-base italic opacity-80">
                 "हमारी 51 करोड़ KM² पृथ्वी पर घर के कई डिज़ाइन और स्थान संभव हैं। हालाँकि— वह स्थान और डिज़ाइन जहाँ दीर्घायु के लिए न्यूनतम ऊर्जा की आवश्यकता है, सर्वोत्तम है।"
               </p>
             </div>
@@ -418,33 +431,33 @@
     /* ---------------- PanchTatwa ---------------- */
     function PanchTatwa() {
       return (
-        <section id="panchtatwa" className="py-24">
+        <section id="panchtatwa" className="py-16 sm:py-24">
           <div className="container-warm">
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow justify-center">पंचतत्व · Five Elements</span>
-              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
-                What we consume to <span className="italic text-[var(--secondary)]"> survive and thrive.</span>
+              <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                What we consume to <span className="italic text-[var(--secondary)]">survive and thrive.</span>
               </h2>
-              <p className="mt-5 text-[var(--muted-foreground)]">
+              <p className="mt-3 text-sm sm:text-base text-[var(--muted-foreground)]">
                 Air, Water, Earth, Fire and Sky — the five inheritances that decide how gently, and for how long, we live.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 sm:mt-14 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
               {panchtatwa.map(({ icon, en, hi, intake, body }) => (
-                <article key={en} className="group relative flex flex-col rounded-3xl border border-[var(--border)] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--secondary)]/40 hover:shadow-lg">
+                <article key={en} className="flex flex-col rounded-3xl border border-[var(--border)] p-6 sm:p-8 transition-all hover:border-[var(--secondary)]/40 hover:shadow-md">
                   <div className="flex items-center justify-between">
-                    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--muted)] text-[var(--secondary)] transition-colors group-hover:bg-[var(--secondary)] group-hover:text-white">
-                      <i className={`${icon} text-xl`}></i>
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--muted)] text-[var(--secondary)]">
+                      <i className={`${icon} text-lg`}></i>
                     </span>
-                    <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] font-semibold">
                       {intake}
                     </span>
                   </div>
-                  <h3 className="mt-6 font-serif text-2xl leading-snug">
+                  <h3 className="mt-5 font-serif text-2xl leading-snug">
                     {en} <span className="text-[var(--secondary)]">· {hi}</span>
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">{body}</p>
                 </article>
               ))}
             </div>
@@ -456,35 +469,35 @@
     /* ---------------- Design section ---------------- */
     function Design() {
       return (
-        <section id="design" className="bg-[var(--muted)] py-24">
-          <div className="container-warm grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <section id="design" className="bg-[var(--muted)] py-16 sm:py-24">
+          <div className="container-warm grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="relative">
-              <img src={familySeniors} alt="Residents" className="w-full rounded-[2rem] object-cover shadow-md" />
-              <div className="absolute -right-4 -top-4 hidden rounded-2xl bg-[var(--secondary)] p-5 text-white shadow-md sm:block">
-                <p className="font-serif text-2xl italic">"Ghar jaisa"</p>
-                <p className="mt-1 text-xs uppercase tracking-widest opacity-80">— a resident, quietly</p>
+              <img src={familySeniors} alt="Residents" loading="lazy" decoding="async" className="w-full rounded-3xl object-cover shadow-md" />
+              <div className="absolute -right-2 -top-2 rounded-2xl bg-[var(--secondary)] p-4 text-white shadow-md sm:-right-4 sm:-top-4 sm:p-5">
+                <p className="font-serif text-lg sm:text-2xl italic">"Ghar jaisa"</p>
+                <p className="mt-0.5 text-[9px] sm:text-xs uppercase tracking-widest opacity-80">— a resident, quietly</p>
               </div>
             </div>
 
             <div>
               <span className="eyebrow">Design · संरचना</span>
-              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+              <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
                 A home when a patron lives here. <span className="block italic text-[var(--secondary)]">A hostel when a student does.</span>
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-[var(--muted-foreground)]">
-                Every room receives both sunlight and moonlight. Each hostel unit sits on a 7.4-decimal plot (74 ft × 43.56 ft ≈ 299.5 m²) — with a small vegetable-and-fruit garden, an overhead tank and an underground rainwater tank. Different owners, one shared design.
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[var(--muted-foreground)]">
+                Every room receives both sunlight and moonlight. Each hostel unit sits on a 7.4-decimal plot (74 ft × 43.56 ft ≈ 299.5 m²) — with a small vegetable-and-fruit garden, an overhead tank and an underground rainwater tank.
               </p>
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-6 space-y-3">
                 {[
                   "One tree tagged to each student, patron and teacher — nurtured through their stay.",
                   "Farming and gardens for every food plant and oilseed that grows in this climate.",
                   "Nearby villages provide food, milk, oil and ghee under patron quality-control.",
                 ].map((l) => (
-                  <li key={l} className="flex items-start gap-3">
-                    <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
-                      <i className="fa-solid fa-leaf text-xs"></i>
+                  <li key={l} className="flex items-start gap-3 text-sm sm:text-base">
+                    <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--background)] text-[var(--secondary)]">
+                      <i className="fa-solid fa-leaf text-[10px]"></i>
                     </span>
-                    <span className="text-[var(--foreground)]/85 text-sm">{l}</span>
+                    <span className="text-[var(--foreground)]/85">{l}</span>
                   </li>
                 ))}
               </ul>
@@ -497,66 +510,58 @@
     /* ---------------- Amenities ---------------- */
     function Amenities() {
       return (
-        <section className="py-24">
+        <section className="py-16 sm:py-24">
           <div className="container-warm">
-            <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="max-w-xl">
                 <span className="eyebrow">The Estate</span>
-                <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
-                  Built around forest, <span className="italic text-[var(--secondary)]"> not around a corridor.</span>
+                <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                  Built around forest, <span className="italic text-[var(--secondary)]">not around a corridor.</span>
                 </h2>
               </div>
-              <p className="max-w-md text-[var(--muted-foreground)]">
+              <p className="max-w-md text-sm sm:text-base text-[var(--muted-foreground)]">
                 Plantation west of the building, parking framed by long flower-pots, and a view that opens fully to the north.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-4 sm:grid-cols-6 md:h-[500px]">
-              <BentoCard item={amenities[0]} className="sm:col-span-4" />
-              <BentoCard item={amenities[1]} className="sm:col-span-2" />
-              <BentoCard item={amenities[2]} className="sm:col-span-2" />
-              <BentoCard item={amenities[3]} className="sm:col-span-2" />
-              <BentoCard item={amenities[4]} className="sm:col-span-2" />
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {amenities.map((item, idx) => (
+                <article key={idx} className="group relative overflow-hidden rounded-3xl h-64 sm:h-72">
+                  <img src={item.img} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="relative flex h-full flex-col justify-end p-6 z-10">
+                    <span className="mb-2 inline-flex w-fit rounded-full bg-white/90 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.2em] text-[var(--secondary)] font-bold">
+                      {item.tag}
+                    </span>
+                    <h3 className="font-serif text-xl sm:text-2xl text-white">{item.title}</h3>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
       );
     }
 
-    function BentoCard({ item, className = "" }) {
-      return (
-        <article className={`group relative overflow-hidden rounded-3xl min-h-[240px] ${className}`}>
-          <img src={item.img} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-          <div className="relative flex h-full flex-col justify-end p-6 z-10">
-            <span className="mb-2 inline-flex w-fit rounded-full bg-white/90 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--secondary)] font-bold">
-              {item.tag}
-            </span>
-            <h3 className="font-serif text-2xl text-white">{item.title}</h3>
-          </div>
-        </article>
-      );
-    }
-
     /* ---------------- Ownership & Cost ---------------- */
     function Ownership() {
       return (
-        <section id="ownership" className="bg-[var(--muted)] py-24">
+        <section id="ownership" className="bg-[var(--muted)] py-16 sm:py-24">
           <div className="container-warm">
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow justify-center">Ownership & Cost</span>
-              <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+              <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
                 Transparent, self-managed, <span className="block italic text-[var(--secondary)]">by families for families.</span>
               </h2>
             </div>
 
-            <div className="mt-14 grid gap-5 md:grid-cols-3">
+            <div className="mt-10 sm:mt-14 grid gap-5 md:grid-cols-3">
               <PriceCard eyebrow="Longevity Home · Ratu" title="Per Room" price="₹72,000" unit="/ year" note="or ₹6.0 Lakh for a life-long lease per room." icon="fa-solid fa-house" />
               <PriceCard eyebrow="Daily Living" title="Food & Services" price="₹9,000" unit="/ month / person" note="Food, milk, cleaning, laundry, electricity — self-managed on actual basis. Nursing care & cremation as per patron protocol." icon="fa-solid fa-heart-pulse" highlighted />
               <PriceCard eyebrow="School Hostel" title="Full Block" price="₹70 Lakh" unit="one-time" note="Land 2,614 sf + 5,000 sf G+2 construction, 15 rooms. Can be owned by a student's guardian." icon="fa-solid fa-sprout" />
             </div>
 
-            <p className="mt-10 text-center text-sm text-[var(--muted-foreground)]">
+            <p className="mt-8 text-center text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl mx-auto">
               Patrons and students commit to a simple social obligation — no mosquito repellents, detergents, chemical sprays, loud sound, harsh light or radiation. Non-toxic alternatives are always provided.
             </p>
           </div>
@@ -566,19 +571,19 @@
 
     function PriceCard({ eyebrow, title, price, unit, note, icon, highlighted = false }) {
       return (
-        <article className={`relative flex flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 ${highlighted ? "bg-[var(--secondary)] text-white shadow-lg" : "border-[var(--border)] bg-[var(--background)]"}`}>
+        <article className={`relative flex flex-col rounded-3xl border p-6 sm:p-8 transition-all ${highlighted ? "bg-[var(--secondary)] text-white shadow-lg" : "border-[var(--border)] bg-[var(--background)]"}`}>
           <div className="flex items-center justify-between">
-            <span className={`grid h-12 w-12 place-items-center rounded-2xl ${highlighted ? "bg-white/10 text-white" : "bg-[var(--muted)] text-[var(--secondary)]"}`}>
-              <i className={`${icon} text-lg`}></i>
+            <span className={`grid h-10 w-10 place-items-center rounded-2xl ${highlighted ? "bg-white/10 text-white" : "bg-[var(--muted)] text-[var(--secondary)]"}`}>
+              <i className={`${icon} text-base`}></i>
             </span>
-            <span className={`text-[10px] uppercase tracking-[0.22em] ${highlighted ? "opacity-80" : "text-[var(--muted-foreground)]"}`}>{eyebrow}</span>
+            <span className={`text-[10px] uppercase tracking-[0.2em] ${highlighted ? "opacity-80" : "text-[var(--muted-foreground)]"}`}>{eyebrow}</span>
           </div>
-          <h3 className="mt-8 font-serif text-xl">{title}</h3>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-serif text-4xl">{price}</span>
-            <span className="text-sm opacity-80">{unit}</span>
+          <h3 className="mt-6 font-serif text-xl">{title}</h3>
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="font-serif text-3xl sm:text-4xl">{price}</span>
+            <span className="text-xs sm:text-sm opacity-80">{unit}</span>
           </div>
-          <p className="mt-5 text-sm leading-relaxed opacity-90">{note}</p>
+          <p className="mt-4 text-xs sm:text-sm leading-relaxed opacity-90">{note}</p>
         </article>
       );
     }
@@ -586,25 +591,25 @@
     /* ---------------- Quick Facts ---------------- */
     function QuickFacts() {
       return (
-        <section id="facts" className="py-24">
+        <section id="facts" className="py-16 sm:py-24">
           <div className="container-warm">
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
               <div>
                 <span className="eyebrow">त्वरित तथ्य · Quick Facts</span>
-                <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
                   We are living through <span className="block italic text-[var(--secondary)]">a mass extinction.</span>
                 </h2>
-                <p className="mt-5 text-[var(--muted-foreground)]">
+                <p className="mt-4 text-sm sm:text-base text-[var(--muted-foreground)]">
                   Small numbers, sharply framed. The context in which Dirghayu was conceived — and why the location matters more than the building.
                 </p>
               </div>
-              <ul className="space-y-4">
+              <ul className="space-y-3">
                 {facts.map((f, i) => (
-                  <li key={f} className="flex gap-5 rounded-2xl border border-[var(--border)] p-5 transition-colors hover:border-[var(--secondary)]/40">
-                    <span className="font-serif text-xl text-[var(--secondary)]">
+                  <li key={f} className="flex gap-4 rounded-2xl border border-[var(--border)] p-4 sm:p-5">
+                    <span className="font-serif text-lg font-bold text-[var(--secondary)] shrink-0">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-sm leading-relaxed text-[var(--foreground)]/85">{f}</p>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]/85">{f}</p>
                   </li>
                 ))}
               </ul>
@@ -622,29 +627,29 @@
       const t = quotes[i];
 
       return (
-        <section className="bg-[var(--secondary)] py-24 text-white">
+        <section className="bg-[var(--secondary)] py-16 sm:py-24 text-white">
           <div className="container-warm">
             <div className="mx-auto max-w-3xl text-center">
               <span className="eyebrow justify-center text-emerald-200">Conceptualizer's Thought</span>
-              <blockquote className="mt-8 font-serif text-2xl leading-relaxed sm:text-4xl sm:leading-[1.25]">
-                <span className="text-4xl leading-none opacity-40">“</span>{t.quote}<span className="text-4xl leading-none opacity-40">”</span>
+              <blockquote className="mt-6 font-serif text-xl sm:text-3xl lg:text-4xl leading-relaxed">
+                “{t.quote}”
               </blockquote>
-              <div className="mt-10">
-                <p className="font-medium">{t.name}</p>
-                <p className="text-sm opacity-70">{t.role}</p>
+              <div className="mt-6">
+                <p className="font-medium text-sm sm:text-base">{t.name}</p>
+                <p className="text-xs sm:text-sm opacity-70">{t.role}</p>
               </div>
 
-              <div className="mt-10 flex items-center justify-center gap-3">
-                <button onClick={prev} className="grid h-11 w-11 place-items-center rounded-full border border-white/25 transition-colors hover:bg-white/10">
-                  <i className="fa-solid fa-chevron-left"></i>
+              <div className="mt-8 flex items-center justify-center gap-3">
+                <button onClick={prev} className="grid h-10 w-10 place-items-center rounded-full border border-white/25 active:bg-white/20" aria-label="Previous quote">
+                  <i className="fa-solid fa-chevron-left text-xs"></i>
                 </button>
                 <div className="flex items-center gap-1.5">
                   {quotes.map((_, idx) => (
-                    <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-8 bg-white" : "w-1.5 bg-white/40"}`} />
+                    <button key={idx} onClick={() => setI(idx)} className={`h-1.5 rounded-full transition-all ${idx === i ? "w-6 bg-white" : "w-1.5 bg-white/40"}`} aria-label={`Quote ${idx + 1}`} />
                   ))}
                 </div>
-                <button onClick={next} className="grid h-11 w-11 place-items-center rounded-full border border-white/25 transition-colors hover:bg-white/10">
-                  <i className="fa-solid fa-chevron-right"></i>
+                <button onClick={next} className="grid h-10 w-10 place-items-center rounded-full border border-white/25 active:bg-white/20" aria-label="Next quote">
+                  <i className="fa-solid fa-chevron-right text-xs"></i>
                 </button>
               </div>
             </div>
@@ -656,41 +661,41 @@
     /* ---------------- Contact Footer ---------------- */
     function ContactFooter() {
       return (
-        <footer id="contact" className="bg-[var(--background)]">
-          <div className="container-warm py-24">
-            <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <footer id="contact" className="bg-[var(--background)] py-16 sm:py-24">
+          <div className="container-warm">
+            <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
               <div>
                 <span className="eyebrow">Let's Get in Touch</span>
-                <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+                <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight">
                   Come walk the land. <span className="block italic text-[var(--secondary)]">Stay for a cup of tea.</span>
                 </h2>
-                <p className="mt-6 max-w-lg text-[var(--muted-foreground)]">
-                  We would be honoured to walk you through the plantation, the hostel block and the gardens — and to answer every question, however small.
+                <p className="mt-4 text-sm sm:text-base text-[var(--muted-foreground)]">
+                  We would be honoured to walk you through the plantation, the hostel block and the gardens — and to answer every question.
                 </p>
 
-                <ul className="mt-10 space-y-5">
-                  <li className="flex items-start gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
-                      <i className="fa-solid fa-phone"></i>
+                <ul className="mt-8 space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                      <i className="fa-solid fa-phone text-sm"></i>
                     </span>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">Call any time</p>
-                      <p className="mt-1 font-serif text-lg">
+                      <p className="text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">Call any time</p>
+                      <p className="mt-0.5 font-serif text-base sm:text-lg">
                         <a href="tel:+917677999963" className="hover:text-[var(--secondary)]">+91 76779 99963</a> · <a href="tel:+919798386150" className="hover:text-[var(--secondary)]">+91 97983 86150</a>
                       </p>
                     </div>
                   </li>
-                  <li className="flex items-start gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
-                      <i className="fa-solid fa-location-dot"></i>
+                  <li className="flex items-start gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--secondary)]">
+                      <i className="fa-solid fa-location-dot text-sm"></i>
                     </span>
                     <div>
-                      <p className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">दीर्घायु भवन · Longevity Home</p>
+                      <p className="text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">दीर्घायु भवन · Longevity Home</p>
                       <a 
-                        href="https://maps.app.goo.gl/KjH2rSocw6U4TSKH7" 
+                        href={MAPS_LOCATION_URL} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="mt-1 block font-serif text-lg hover:text-[var(--secondary)] transition-colors"
+                        className="mt-0.5 block font-serif text-base sm:text-lg hover:text-[var(--secondary)] transition-colors"
                       >
                         Chitarkota Road, Murgu, Ratu, <br /> Ranchi, Jharkhand 835222
                         <i className="fa-solid fa-arrow-up-right-from-square ml-1 text-xs opacity-60"></i>
@@ -700,14 +705,14 @@
                 </ul>
               </div>
 
-              <form onSubmit={(e) => e.preventDefault()} className="rounded-3xl border border-[var(--border)] bg-[var(--background)] p-8 shadow-sm">
-                <h3 className="font-serif text-2xl">Write to us</h3>
-                <div className="mt-6 grid gap-4">
+              <form onSubmit={(e) => e.preventDefault()} className="rounded-3xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8 shadow-sm">
+                <h3 className="font-serif text-xl sm:text-2xl">Write to us</h3>
+                <div className="mt-4 grid gap-3">
                   <Field label="Your name" placeholder="Full name" />
-                  <Field label="Phone / WhatsApp" placeholder="+91 …" />
+                  <Field label="Phone / WhatsApp" placeholder="+91 …" type="tel" />
                   <Field label="Interested in" placeholder="Room lease · School hostel" />
                   <button type="submit" className="btn-primary mt-2 w-full justify-center">
-                    Send Message <i className="fa-solid fa-arrow-right"></i>
+                    Send Message <i className="fa-solid fa-arrow-right text-xs"></i>
                   </button>
                 </div>
               </form>
@@ -721,8 +726,8 @@
     function Field({ label, ...rest }) {
       return (
         <label className="block">
-          <span className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">{label}</span>
-          <input {...rest} className="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm outline-none focus:border-[var(--secondary)]" />
+          <span className="text-[10px] uppercase tracking-widest text-[var(--muted-foreground)] font-semibold">{label}</span>
+          <input {...rest} className="mt-1 w-full rounded-2xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm outline-none focus:border-[var(--secondary)]" />
         </label>
       );
     }
